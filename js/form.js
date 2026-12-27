@@ -1,3 +1,6 @@
+import { resetScale } from './scale.js';
+import { resetEffects } from './effects.js';
+
 const MAX_HASHTAGS = 5;
 const MAX_HASHTAG_LENGTH = 20;
 const MAX_DESCRIPTION_LENGTH = 140;
@@ -52,6 +55,8 @@ const closeForm = () => {
   overlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
   form.reset();
+  resetScale();
+  resetEffects();
   pristine.reset();
   document.removeEventListener('keydown', onDocumentKeydown);
 };
