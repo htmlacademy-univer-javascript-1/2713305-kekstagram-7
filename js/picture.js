@@ -4,9 +4,12 @@ const pictures = document.querySelector('.pictures');
 const pictureTemplate = document.querySelector('#picture').content;
 const pictureFragment = document.createDocumentFragment();
 
-photos.forEach(({ url, description, likes, comments }) => {
+photos.forEach(({ id, url, description, likes, comments }) => {
   const picture = pictureTemplate.cloneNode(true);
+  const link = picture.querySelector('.picture');
   const image = picture.querySelector('.picture__img');
+
+  link.dataset.id = id;
 
   image.src = url;
   image.alt = description;
