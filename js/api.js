@@ -13,5 +13,5 @@ export const getPhotos = () =>
     .then((response) => response.json());
 
 export const sendPhoto = (formData) =>
-  fetch(BASE_URL, { method: 'POST', body: formData })
+  fetch(`${BASE_URL}/`, { method: 'POST', body: formData })
     .then(checkResponse);
