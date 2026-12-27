@@ -1,15 +1,21 @@
 import { photos } from './data.js';
 
+const COMMENTS_STEP = 5;
+
 const bigPicture = document.querySelector('.big-picture');
 const bigImage = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
 const commentsCount = bigPicture.querySelector('.comments-count');
+const commentsShownCount = bigPicture.querySelector('.social__comment-shown-count');
 const commentsList = bigPicture.querySelector('.social__comments');
 const caption = bigPicture.querySelector('.social__caption');
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 const commentCountBlock = bigPicture.querySelector('.social__comment-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 const pictures = document.querySelector('.pictures');
+
+let currentComments = [];
+let shownComments = 0;
 
 const createComment = ({ avatar, name, message }) => {
   const comment = document.createElement('li');
@@ -31,6 +37,30 @@ const createComment = ({ avatar, name, message }) => {
   return comment;
 };
 
+const renderComments = () => {
+  const fragment = document.createDocumentFragment();
+
+  currentComments
+    .slice(shownComments, shownComments + COMMENTS_STEP)
+    .forEach((comment) => {
+      fragment.appendChild(createComment(comment));
+    });
+
+  commentsList.appendChild(fragment);
+
+  shownComments = Math.min(
+    shownComments + COMMENTS_STEP,
+    currentComments.length
+  );
+
+  commentsShownCount.textContent = shownComments;
+
+  commentsLoader.classList.toggle(
+    'hidden',
+    shownComments >= currentComments.length
+  );
+};
+
 const closeBigPicture = () => {
   bigPicture.classList.add('hidden');
   document.body.classList.remove('modal-open');
@@ -50,16 +80,13 @@ const openBigPicture = ({ url, description, likes, comments }) => {
   commentsCount.textContent = comments.length;
   caption.textContent = description;
 
-  const fragment = document.createDocumentFragment();
+  currentComments = comments;
+  shownComments = 0;
 
-  comments.forEach((comment) => {
-    fragment.appendChild(createComment(comment));
-  });
+  commentsList.replaceChildren();
+  commentCountBlock.classList.remove('hidden');
 
-  commentsList.replaceChildren(fragment);
-
-  commentCountBlock.classList.add('hidden');
-  commentsLoader.classList.add('hidden');
+  renderComments();
 
   bigPicture.classList.remove('hidden');
   document.body.classList.add('modal-open');
@@ -84,3 +111,4 @@ pictures.addEventListener('click', (evt) => {
 });
 
 closeButton.addEventListener('click', closeBigPicture);
+commentsLoader.addEventListener('click', renderComments);
