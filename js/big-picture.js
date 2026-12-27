@@ -1,5 +1,3 @@
-import { photos } from './data.js';
-
 const COMMENTS_STEP = 5;
 
 const bigPicture = document.querySelector('.big-picture');
@@ -14,6 +12,7 @@ const commentCountBlock = bigPicture.querySelector('.social__comment-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 const pictures = document.querySelector('.pictures');
 
+let photos = [];
 let currentComments = [];
 let shownComments = 0;
 
@@ -112,3 +111,7 @@ pictures.addEventListener('click', (evt) => {
 
 closeButton.addEventListener('click', closeBigPicture);
 commentsLoader.addEventListener('click', renderComments);
+
+export const setPhotos = (loadedPhotos) => {
+  photos = loadedPhotos;
+};

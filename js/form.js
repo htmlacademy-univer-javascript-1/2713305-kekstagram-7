@@ -1,3 +1,5 @@
+import { sendPhoto } from './api.js';
+import { showSuccess, showError } from './message.js';
 import { resetScale } from './scale.js';
 import { resetEffects } from './effects.js';
 
@@ -11,6 +13,8 @@ const overlay = form.querySelector('.img-upload__overlay');
 const cancelButton = form.querySelector('.img-upload__cancel');
 const hashtags = form.querySelector('.text__hashtags');
 const description = form.querySelector('.text__description');
+const submitButton = form.querySelector('.img-upload__submit');
+let isSending = false;
 
 const getHashtags = (value) => value.trim().split(/\s+/).filter(Boolean);
 
@@ -82,8 +86,22 @@ cancelButton.addEventListener('click', (evt) => {
   closeForm();
 });
 
-form.addEventListener('submit', (evt) => {
-  if (!pristine.validate()) {
-    evt.preventDefault();
+form.addEventListener('submit', async (evt) => {
+  evt.preventDefault();
+  if (isSending || !pristine.validate()) {
+    return;
+  }
+
+  isSending = true;
+  submitButton.disabled = true;
+  try {
+    await sendPhoto(new FormData(form));
+    closeForm();
+    showSuccess();
+  } catch (error) {
+    showError();
+  } finally {
+    isSending = false;
+    submitButton.disabled = false;
   }
 });

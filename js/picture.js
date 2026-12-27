@@ -1,23 +1,23 @@
-import { photos } from './data.js';
-
 const pictures = document.querySelector('.pictures');
 const pictureTemplate = document.querySelector('#picture').content;
-const pictureFragment = document.createDocumentFragment();
+export const renderPictures = (photos) => {
+  const pictureFragment = document.createDocumentFragment();
 
-photos.forEach(({ id, url, description, likes, comments }) => {
-  const picture = pictureTemplate.cloneNode(true);
-  const link = picture.querySelector('.picture');
-  const image = picture.querySelector('.picture__img');
+  photos.forEach(({ id, url, description, likes, comments }) => {
+    const picture = pictureTemplate.cloneNode(true);
+    const link = picture.querySelector('.picture');
+    const image = picture.querySelector('.picture__img');
 
-  link.dataset.id = id;
+    link.dataset.id = id;
 
-  image.src = url;
-  image.alt = description;
+    image.src = url;
+    image.alt = description;
 
-  picture.querySelector('.picture__likes').textContent = likes;
-  picture.querySelector('.picture__comments').textContent = comments.length;
+    picture.querySelector('.picture__likes').textContent = likes;
+    picture.querySelector('.picture__comments').textContent = comments.length;
 
-  pictureFragment.appendChild(picture);
-});
+    pictureFragment.appendChild(picture);
+  });
 
-pictures.appendChild(pictureFragment);
+  pictures.appendChild(pictureFragment);
+};
