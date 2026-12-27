@@ -1,3 +1,4 @@
+import { setPreview, resetPreview } from './preview.js';
 import { sendPhoto } from './api.js';
 import { showSuccess, showError } from './message.js';
 import { resetScale } from './scale.js';
@@ -61,6 +62,7 @@ const closeForm = () => {
   form.reset();
   resetScale();
   resetEffects();
+  resetPreview();
   pristine.reset();
   document.removeEventListener('keydown', onDocumentKeydown);
 };
@@ -76,6 +78,7 @@ fileInput.addEventListener('change', () => {
   if (!fileInput.files.length) {
     return;
   }
+  setPreview(fileInput.files[0]);
   overlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
   document.addEventListener('keydown', onDocumentKeydown);
