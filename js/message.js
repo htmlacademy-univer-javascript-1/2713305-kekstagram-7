@@ -32,7 +32,7 @@ export const showError = () => showMessage('error');
 
 export const showLoadError = () => {
   const message = document.createElement('div');
-  message.className = 'load-error';
+  message.className = 'load-error data-error';
   message.setAttribute('role', 'alert');
   message.textContent = 'Не удалось загрузить фотографии. Обновите страницу.';
   document.body.appendChild(message);
